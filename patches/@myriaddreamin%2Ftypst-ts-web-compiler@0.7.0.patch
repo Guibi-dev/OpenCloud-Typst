@@ -1,0 +1,29 @@
+diff --git a/pkg/typst_ts_web_compiler.mjs b/pkg/typst_ts_web_compiler.mjs
+--- a/pkg/typst_ts_web_compiler.mjs
++++ b/pkg/typst_ts_web_compiler.mjs
+@@ -1406,11 +1406,23 @@
+         return addHeapObject(ret);
+     };
+     imports.wbg.__wbg_new_no_args_cb138f77cf6151ee = function(arg0, arg1) {
+-        const ret = new Function(getStringFromWasm0(arg0, arg1));
++        const source = getStringFromWasm0(arg0, arg1);
++        // These fixed callbacks are installed before the application configures the builder.
++        const defaults = new Map([
++            ["return 0", () => 0],
++            ["return true", () => true],
++            ["throw new Error('Dummy AccessModel, please initialize compiler with withAccessModel()')",
++                () => { throw new Error('Dummy AccessModel, please initialize compiler with withAccessModel()'); }],
++            ["throw new Error('Dummy Registry, please initialize compiler with withPackageRegistry()')",
++                () => { throw new Error('Dummy Registry, please initialize compiler with withPackageRegistry()'); }],
++        ]);
++        const ret = defaults.get(source) ?? new Function(source);
+         return addHeapObject(ret);
+     };
+     imports.wbg.__wbg_new_with_args_df9e7125ffe55248 = function(arg0, arg1, arg2, arg3) {
+-        const ret = new Function(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3));
++        const args = getStringFromWasm0(arg0, arg1);
++        const source = getStringFromWasm0(arg2, arg3);
++        const ret = args === 'path' && source === 'return path' ? path => path : new Function(args, source);
+         return addHeapObject(ret);
+     };
+     imports.wbg.__wbg_next_138a17bbf04e926c = function(arg0) {

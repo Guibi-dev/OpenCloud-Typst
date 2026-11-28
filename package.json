@@ -1,0 +1,43 @@
+{
+    "name": "opencloud-typst-plugin",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Typst editor and PDF preview for OpenCloud Web",
+    "type": "module",
+    "scripts": {
+        "build": "vite build && cp assets/icon.svg dist/typst.svg && cp LICENSE dist/LICENSE && cp node_modules/monaco-editor/LICENSE dist/monaco-LICENSE && cp node_modules/y-monaco/LICENSE dist/y-monaco-LICENSE",
+        "check": "vue-tsc --noEmit",
+        "test": "bun test",
+        "test:e2e": "bun run build && TYPST_E2E=1 bun test test/opencloud.e2e.test.ts",
+        "format": "oxfmt .",
+        "lint": "oxlint ."
+    },
+    "dependencies": {
+        "@myriaddreamin/typst-ts-web-compiler": "0.7.0",
+        "@myriaddreamin/typst.ts": "0.7.0",
+        "@tanstack/pacer": "^0.23.1",
+        "monaco-editor": "^0.58.0",
+        "pdfjs-dist": "^5.4.624",
+        "y-monaco": "0.1.6"
+    },
+    "devDependencies": {
+        "@opencloud-eu/extension-sdk": "8.3.0",
+        "@opencloud-eu/web-client": "8.3.0",
+        "@opencloud-eu/web-pkg": "8.3.0",
+        "oxfmt": "^0.80.0",
+        "oxlint": "^1.95.0",
+        "oxlint-tsgolint": "^7.0.2009",
+        "playwright-core": "1.65.1",
+        "typescript": "~5.9.3",
+        "vite": "^8.0.3",
+        "vite-plugin-checker": "^1.1.0",
+        "vue": "^3.5.0",
+        "vue-tsc": "^3.2.6",
+        "vue3-gettext": "4.0.1",
+        "y-protocols": "1.0.7",
+        "yjs": "13.6.33"
+    },
+    "patchedDependencies": {
+        "@myriaddreamin/typst-ts-web-compiler@0.7.0": "patches/@myriaddreamin%2Ftypst-ts-web-compiler@0.7.0.patch"
+    }
+}

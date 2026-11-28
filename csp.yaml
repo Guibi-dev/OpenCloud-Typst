@@ -1,0 +1,6 @@
+directives:
+    script-src:
+        - "'wasm-unsafe-eval'"
+    connect-src:
+        - "https://packages.typst.org"
+        - "https://raw.githubusercontent.com"

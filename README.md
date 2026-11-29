@@ -2,6 +2,8 @@
 
 Typst Editor is an [OpenCloud](https://opencloud.eu/) Web extension for creating and editing [Typst](https://typst.app/) documents. It compiles documents to PDF in the browser and reads project files from OpenCloud.
 
+![Screenshot of the Typst Editor interface](./assets/editor.png)
+
 ## Features
 
 - Edit `.typ` files with syntax highlighting, VS Code-style shortcuts and compiler diagnostics.
@@ -9,8 +11,6 @@ Typst Editor is an [OpenCloud](https://opencloud.eu/) Web extension for creating
 - Browse project folders and create, upload, rename or delete files according to your OpenCloud permissions.
 - Save all open files and collaborate in real time when OpenCloud's Yjs service is configured.
 - Download the PDF or save it alongside the entry file.
-
-The first file opened in the editor is the entry file. Its folder is the project root. Opening another file from the project panel keeps the same entry file. The preview includes unsaved changes and updates 200 ms after typing stops.
 
 ## Requirements
 
